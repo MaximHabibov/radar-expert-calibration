@@ -1,0 +1,1803 @@
+- event_id: 19b125ee8b3dd3251f55af7f31ac69044ba6704a1f2eae0fabd13d3221e172cd
+  payload:
+    prompt: 'Извлеки численные результаты радиолокационных экспериментов из статьи (SFCW radar, C-band/L-band). Особое внимание:
+      характеристики SFCW-радиолокатора, разрешающая способность по дальности, лабораторные и полевые испытания, калибровка,
+      раздел 8 (Calibration and Preliminary Results), экспериментальные графики и таблицы. Разделяй экспериментальные, теоретические
+      и расчётные значения. Для каждого результата укажи страницу, номер рисунка/таблицы, условия измерения и единицы. Не
+      придумывай данные; приблизительные значения по графику помечай явно.'
+  role: task
+  round: 0
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-05-15T10:00:00Z'
+- event_id: ec1d9a80faaff9adcfc04ef61f3d96dd525155adf5fb9d00b637e3c216533a90
+  payload:
+    agent_answer:
+      notes: 'Ограничения/сомнения для экспертной проверки: (1) Разрешение 9.17 cm в Sec.8.1 — экспериментальное (измеренный
+        FWHM 0.612 ns), но текст формулирует как ''achieved range resolution...'' без явной пошаговой формулы в этом месте;
+        связь с tau*c/2 даёт 9.18 cm — округление? (2) ''Approximately 2 m'' для PEC в Sec.8.1 и ''approximately alpha ≃ 40°''
+        — приближённые условия установки. (3) Таблица 1 даёт dynamic range LibreVNA >50 dB, но текст Sec.4 пишет ''60 dB for
+        S21'' — нужно подтвердить, какое значение считать извлечённым (спека vs текст статьи). (4) Fig.16/18 — графики; численные
+        значения взяты только из текста (времена/интервалы/дистанции), амплитуды не оцифровывались. (5) Таблица 5 содержит
+        per-point данные (0-10 m) — я включил агрегированные fit-параметры и ключевые точки; при необходимости можно развернуть
+        все строки Table 5 как отдельные записи. (6) Полевая площадка Weissfluhjoch (Швейцария) названа в Sec.8.3; wheat field
+        в Sec.8.4 — локация не названа явно в извлечённом фрагменте (кроме общего контекста Figure 2: Louvain-la-Neuve для
+        L-band; C-band radar installed at Weissfluhjoch). Нужно уточнить локацию wheat field. (7) Значения ''about 2 GHz'',
+        ''around 19 ns'', ''between 40-60 ns'' — текстовые приближения автора, помечены как experimental/approximate by text.
+        (8) Нет явных численных неопределённостей (±) для большинства измерений, кроме RMSE fit (0.56 ns) и R2.'
+      summary: 'Первичное извлечение (черновик) из Van Mulders et al., NDT 2026, 4, 6 (DOI: 10.3390/ndt4010006). Фокус: раздел
+        8 (калибровка и предварительные результаты), характеристики SFCW/C-band радара, лабораторные/полевые испытания. Значения
+        разделены на экспериментальные, расчётные/теоретические и спецификации/конструктивные. Амплитуды на графиках не оцифровывались
+        (только значения, явно указанные в тексте).'
+      values:
+      - conditions: Общая конструкция системы; C-band — 2 плоскости поляризации (VV, VH)
+        kind: design
+        locator: Abstract; Sec.1-2; p.1-5
+        name: Тип радара / режим
+        unit: '-'
+        value: SFCW (stepped-frequency continuous wave), поляриметрический scatterometer; C-band и L-band; поляризации VV
+          и VH (co/cross)
+      - conditions: Выбранный SDR-based VNA; ограничение до 6 GHz (нижний C-band достаточен)
+        kind: spec
+        locator: Sec.4, Table 1, p.11-12
+        name: Диапазон VNA (LibreVNA) / макс. частота
+        unit: GHz
+        value: 6
+      - conditions: LibreVNA; в полевом эксперименте VNA output power set to maximum (0 dBm)
+        kind: spec
+        locator: Sec.4 Table 1 p.11; Sec.8.3 p.21
+        name: Выходная мощность VNA (LibreVNA)
+        unit: dBm
+        value: 0
+      - conditions: 'S21 measurements; для S12 только 55 dB при f>2940 MHz (по тексту). Примечание: в Table 1 указано ''>50
+          dB'', в тексте Sec.4 — ''60 dB for S21'' — возможное уточнение/несоответствие в источнике.'
+        kind: spec
+        locator: Sec.4, Table 1, p.11; Sec.4 text p.11
+        name: Динамический диапазон LibreVNA (S21)
+        unit: dB
+        value: '>50 (табл.) / 60 (текст)'
+      - conditions: Макс. по спецификации LibreVNA
+        kind: spec
+        locator: Sec.4, Table 1, p.11
+        name: Число точек на sweep (LibreVNA)
+        unit: points
+        value: 4501
+      - conditions: Во время sweep; standby несколько Вт
+        kind: spec
+        locator: Sec.4, Table 1, p.11-12
+        name: Потребляемая мощность LibreVNA
+        unit: W
+        value: 6-7
+      - conditions: При offset 10 kHz (Table 1); также упомянуто -135 dBc/Hz (offset 1 kHz) для осциллятора DSB221SDN (0.5
+          ppm) до деградации цепочкой
+        kind: spec
+        locator: Sec.4, Table 1 and text, p.11-12
+        name: Фазовый шум LibreVNA
+        unit: dBc/Hz
+        value: -103
+      - conditions: Настройка/спецификация из Table 1
+        kind: spec
+        locator: Sec.4, Table 1, p.11
+        name: IFBW (LibreVNA)
+        unit: Hz
+        value: 10
+      - conditions: Нижний C-band; 'stepped-frequency radar sweeps across a bandwidth of about 2 GHz for the C-band system'
+          (полевой тест); также пример в Sec.3.3
+        kind: design/experimental_setup
+        locator: Sec.3.3 p.9-10; Sec.8.1 p.16; Sec.8.3 p.20
+        name: Полоса SFCW (C-band, использованная в примерах/экспериментах)
+        unit: GHz
+        value: 2
+      - conditions: Расчёт из требования range resolution < 10 cm
+        kind: calculated/theoretical
+        locator: Sec.3.3, p.9
+        name: Требуемая минимальная полоса для разрешения <10 cm
+        unit: GHz
+        value: 1.5
+      - conditions: deltaR = c*tau/2, tau=1/beta=0.5 ns; прямоугольное окно; c~3e8 m/s; моностатическая конфигурация
+        kind: calculated/theoretical
+        locator: Sec.3.3, Eq.(2)-(3) and text, p.9-10; Fig.6 right
+        name: Разрешение по дальности (теоретическое, beta=2 GHz)
+        unit: m
+        value: 0.075
+      - conditions: C-band радар ~2 m перед PEC пластиной; измеренная ширина импульса 0.612 ns; полоса 2 GHz; нормированная
+          амплитуда импульсного отклика
+        kind: experimental
+        locator: Sec.8.1, Fig.9, p.16
+        name: Разрешение по дальности (экспериментальное, FWHM измеренного импульса)
+        unit: cm
+        value: 9.17
+      - conditions: C-band радар ~2 m перед PEC пластиной
+        kind: experimental
+        locator: Sec.8.1, Fig.9, p.16
+        name: Ширина импульса (FWHM) измеренная
+        unit: ns
+        value: 0.612
+      - conditions: Для полосы 2 GHz SFCW, tau=1/beta
+        kind: theoretical
+        locator: Sec.8.1 p.16; Sec.3.3 Eq.(3) p.9
+        name: Ширина импульса (FWHM) теоретическая
+        unit: ns
+        value: 0.5
+      - conditions: Приблизительно ('approximately 2 m'); радар перед PEC plate
+        kind: experimental_setup
+        locator: Sec.8.1, p.16
+        name: Расстояние до PEC в лабораторной проверке разрешения
+        unit: m
+        value: 2
+      - conditions: Радар направлен на PEC; cross-polarized signal подавлен более чем на 3 порядка относительно co-polarized
+          return
+        kind: experimental
+        locator: Sec.8.2, p.20
+        name: XPD (cross-polar discrimination) при наведении на PEC
+        unit: dB
+        value: '>30'
+      - conditions: C-band радар на расстоянии 1.5 m от PEC
+        kind: experimental_setup
+        locator: Sec.8.2, Fig.11, p.18-19
+        name: Расстояние до PEC в сравнении Green's function / raw / calibrated
+        unit: m
+        value: 1.5
+      - conditions: Некалиброванные измерения s21(t), C-band, 1.5 m от PEC; первый пик — coupling
+        kind: experimental
+        locator: Sec.8.2, Fig.11 text, p.19
+        name: Время пика coupling (некалиброванный s21(t), пример PEC 1.5 m)
+        unit: ns
+        value: 17.41
+      - conditions: Некалиброванные измерения s21(t), C-band, 1.5 m от PEC; второй пик — PEC
+        kind: experimental
+        locator: Sec.8.2, Fig.11 text, p.19
+        name: Время пика отражения от PEC (некалиброванный s21(t), пример PEC 1.5 m)
+        unit: ns
+        value: 27.36
+      - conditions: После калибровки coupling удалён; первый пик соответствует PEC; начало времени соответствует эффективному
+          фазовому центру антенны
+        kind: experimental
+        locator: Sec.8.2, Fig.11 text, p.19
+        name: Время пика отражения от PEC (после калибровки s21,cal(t), пример PEC 1.5 m)
+        unit: ns
+        value: 12.44
+      - conditions: Линейная система для T0(ω), T(ω), Rs(ω); известные Green's function для PEC на нескольких расстояниях
+        kind: method/calculated
+        locator: Sec.8.2, p.19
+        name: Число независимых PEC-измерений для калибровки (минимум)
+        unit: measurements
+        value: 3
+      - conditions: Типично используется 4 или 5 расстояний PEC для хорошей обусловленности по полной полосе
+        kind: experimental_practice
+        locator: Sec.8.2, p.19
+        name: Число независимых PEC-измерений для калибровки (типично)
+        unit: distances
+        value: 4-5
+      - conditions: Приблизительно ('approximately alpha ≃ 40°'); радар на вышке, направлен к земле; C-band, Weissfluhjoch,
+          Switzerland
+        kind: experimental_setup
+        locator: Sec.8.3, Fig.14/15, p.20-21
+        name: Угол падения (incidence angle) в полевом эксперименте
+        unit: deg
+        value: 40
+      - conditions: h0 ≈ 5 m (рис.14); радар на вышке ~5 m над землёй
+        kind: experimental_setup
+        locator: Sec.8.3, Fig.14, p.21; Sec.2 p.6
+        name: Высота установки радара (концепт/номинал)
+        unit: m
+        value: 5
+      - conditions: C-band система, stepped-frequency sweep across bandwidth of about 2 GHz
+        kind: experimental_setup
+        locator: Sec.8.3, p.20
+        name: Полоса в полевом C-band эксперименте (shovel test)
+        unit: GHz
+        value: 2
+      - conditions: 'Металлическая головка стальной лопаты; 0 m = надир; шаги по рис.16: 0..10 m'
+        kind: experimental_setup
+        locator: Sec.8.3, Fig.14/15/16, p.20-22
+        name: Диапазон дистанций мишени (лопата) от надира
+        unit: m
+        value: 0-10
+      - conditions: Наибольшее отражение при размещении лопаты ~4-5 m от надира, соответствует центру footprint радара; C-band
+          VV, без калибровки
+        kind: experimental
+        locator: Sec.8.3, p.22
+        name: Положение максимального отражения от лопаты
+        unit: m
+        value: 4-5
+      - conditions: Нелинейный least-squares fit по пиковым временам отражений лопаты (VV range-amplitude profiles, Fig.16/17);
+          модель t(d)=t0+2/c*sqrt(d^2+h0^2)
+        kind: experimental/derived
+        locator: Sec.8.3, Fig.17, Table 5, p.23-24
+        name: Fitted system delay t0 (shovel calibration fit)
+        unit: ns
+        value: 18.559
+      - conditions: Тот же fit, что и t0
+        kind: experimental/derived
+        locator: Sec.8.3, Fig.17, Table 5, p.23-24
+        name: Fitted effective radar height h0 (shovel calibration fit)
+        unit: m
+        value: 5.261
+      - conditions: Согласование наблюдений и модели по пикам отражений лопаты
+        kind: experimental/derived
+        locator: Sec.8.3, Table 5 caption/text, p.23-24
+        name: Качество fit (R2) для модели дальности
+        unit: '-'
+        value: 0.9983
+      - conditions: RMSE по временам пиков лопаты
+        kind: experimental/derived
+        locator: Sec.8.3, Table 5 caption/text, p.23-24
+        name: RMSE fit для модели дальности
+        unit: ns
+        value: 0.56
+      - conditions: C-band shovel-detection experiment; время максимума soil response tsoil=62.917 ns; R=ct/2 (некорректированная
+          наклонная дальность)
+        kind: experimental/derived
+        locator: Sec.8.3, p.22
+        name: Dominant soil return (slant range, uncorrected)
+        unit: m
+        value: 9.431
+      - conditions: Доминирующий возврат от почвы (Fig.16)
+        kind: experimental
+        locator: Sec.8.3, p.22
+        name: Время максимума soil response tsoil
+        unit: ns
+        value: 62.917
+      - conditions: Вычислено из tsoil и fitted t0,h0 по Eq.(13)
+        kind: calculated/from_measurement
+        locator: Sec.8.3, p.22
+        name: Горизонтальная дистанция до центра footprint по soil return
+        unit: m
+        value: 4.07
+      - conditions: alpha=arctan(dsoil/h0)=37.69°; близко к номинальным ~40°
+        kind: calculated/from_measurement
+        locator: Sec.8.3, p.22
+        name: Угол падения, оценённый по soil return
+        unit: deg
+        value: 37.69
+      - conditions: C-band радар на вышке, направлен на пшеничное поле; сравнение с/без калибровки, одно и то же окно 1 ч
+        kind: experimental_setup
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: Field test (wheat field) — высота/угол
+        unit: m, deg
+        value: height 5 m, incidence angle 40°
+      - conditions: Приблизительно по тексту ('around 19 ns'); без калибровки coupling настолько сильный, что ground reflection
+          едва виден
+        kind: experimental
+        locator: Sec.8.4, Fig.18 text, p.24-25
+        name: Положение coupling (некалибр., wheat field)
+        unit: ns
+        value: 19
+      - conditions: Интервал по тексту ('between 40 and 60 ns'); без калибровки едва виден
+        kind: experimental
+        locator: Sec.8.4, Fig.18 text, p.24-25
+        name: Положение ground reflection (некалибр., wheat field)
+        unit: ns
+        value: 40-60
+      - conditions: Интервал по тексту ('between 20 and 40 ns'); после калибровки отчётливо виден без dB-преобразования; сдвиг
+          времени из-за смены начала отсчёта (VNA feed point vs virtual source point horn antenna)
+        kind: experimental
+        locator: Sec.8.4, Fig.18 text, p.24-25
+        name: Положение ground reflection (калибр., wheat field)
+        unit: ns
+        value: 20-40
+      - conditions: Power amplifier в RF front-end
+        kind: spec/design
+        locator: Sec.5, p.13
+        name: Усиление PA (ZJL-7G+)
+        unit: dB
+        value: 10
+      - conditions: Low-noise amplifier в RF front-end
+        kind: spec/design
+        locator: Sec.5, p.13
+        name: Усиление LNA (ZX60-83LN-S+)
+        unit: dB
+        value: 20
+      - conditions: 10 dB + 20 dB
+        kind: calculated
+        locator: Sec.5, p.13
+        name: Суммарное усиление PA+LNA (без потерь кабелей)
+        unit: dB
+        value: 30
+      - conditions: 5 кабелей × до 0.9 dB каждый; worst-case
+        kind: spec/calculated
+        locator: Sec.5, p.13
+        name: Потери 5 RF кабелей (FL141-24SM+), worst-case
+        unit: dB
+        value: 4.5
+      - conditions: 30 dB - 4.5 dB worst-case cable losses
+        kind: calculated
+        locator: Sec.5, p.13
+        name: Чистый gain фронт-энда (net)
+        unit: dB
+        value: 25.5
+      - conditions: Рупорные антенны; выбраны для узкой ДН (<20° требование)
+        kind: spec/design
+        locator: Sec.5 p.12; Sec.2 p.5
+        name: Ширина луча антенны (HPBW)
+        unit: deg
+        value: 17.5
+      - conditions: beta=2 GHz, N=256 точек; Rmax = N/beta * c/2; больше 7.78 m прямой дальности при 5 m и 40°
+        kind: calculated
+        locator: Sec.3.3, Eq.(6)-(7), p.10
+        name: Максимальная дальность (пример, без алиасинга)
+        unit: m
+        value: 19.2
+      - conditions: Геометрический пример для сравнения с Rmax
+        kind: calculated
+        locator: Sec.3.3, p.10
+        name: Прямая дальность (slant range) при 5 m и 40° (пример)
+        unit: m
+        value: 7.78
+  role: agent_answer
+  round: 1
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-05-15T10:10:00Z'
+- event_id: 1396add0646ff09cf798c4723313302477fb3e9b8cd0880ace746931c82967ba
+  payload:
+    approval_note: Не одобрено. Требуются исправления по пунктам 1-11 рецензии раунда 1.
+    errors_found:
+    - actual: Одна строка со значением '>50 (табл.) / 60 (текст)' и примечанием о несоответствии.
+      expected: 'Три записи: >50 dB (Table 1, LibreVNA spec); 60 dB (S21, text); 55 dB (S12, f>2940 MHz, text). Источник Sec.4
+        p.11.'
+      field: row_4_dynamic_range
+      problem: Смешаны три разные характеристики в одной строке; нужно разделить на самостоятельные записи с условиями.
+    - actual: Только авторское значение 7.78 m без пометки о несоответствии.
+      expected: 'Сохранить 7.78 m (p.10) и отдельно указать: при угле от вертикали R=h/cos(40°)≈6.527 m; данные первоисточника
+        не подменять.'
+      field: row_47_slant_range_7_78m
+      problem: Авторское значение 7.78 m сохранено, но не отмечено геометрическое несоответствие, обнаруженное экспертом.
+    - actual: №16 p.20; №21-22 p.19; №28-31 p.23-24 без указания основного текста p.22.
+      expected: №16 -> Sec.8.2 p.19; №21-22 -> Sec.8.2 p.18; №28-31 -> основной текст Sec.8.3 p.22, доп. Table 5 p.23 и Figure
+        17 p.24.
+      field: locators_rows_16_21_22_28_31
+      problem: Неверные/неполные координаты.
+    - actual: RMSE указан, но классификация недостаточно жёсткая.
+      expected: Явно указать RMSE аппроксимации (fit RMSE), не обозначать как ±0.56 ns и не называть инструментальной неопределённостью.
+      field: row_31_rmse
+      problem: RMSE аппроксимации можно ошибочно трактовать как инструментальную неопределённость.
+    - actual: Только агрегированные параметры fit и несколько ключевых точек.
+      expected: Все 11 строк d=0..10 м со всеми 8 столбцами; tmeas экспериментальные, остальные модельные/производные; исходная
+        точность/знаки/единицы сохранены.
+      field: table_5
+      problem: Table 5 извлечена не полностью (только агрегаты).
+    - actual: Одна строка с двумя значениями.
+      expected: Две отдельные записи с разными условиями (offset 10 kHz vs 1 kHz; LibreVNA spec vs DSB221SDN component).
+      field: row_7_phase_noise
+      problem: Фазовый шум LibreVNA и осциллятора DSB221SDN объединены в одну запись.
+    - actual: Классификации смешаны/неточны.
+      expected: №1 описательная; №3 настройка оборудования; №10 пороговая полоса; №12 вычислена из экспериментально измеренной
+        FWHM; №32 расчётная нескорректированная наклонная дальность.
+      field: classification_rows_1_3_10_12_32
+      problem: Некорректная/неточная классификация типов значений.
+    - actual: Локация не названа, но не зафиксирована явно как 'не установлена из источника'.
+      expected: Если точная площадка не установлена из источника, явно отметить это.
+      field: wheat_field_location
+      problem: Риск выдумывания локации пшеничного поля.
+    - actual: 2026-05-15T10:00:00Z / 10:10:00Z в событиях round 0/1.
+      expected: Зафиксировать ошибку без переписывания истории; использовать реальное UTC-время для новых событий.
+      field: metadata_timestamps
+      problem: Использованы неверные временные метки 2026-05-15 вместо реального UTC-времени 2026-12-14.
+    - actual: Условия из подписи Figure 16 не выделены отдельными записями.
+      expected: Добавить частотный диапазон 4–6 GHz и поляризацию VV из Figure 16; графики не оцифровывать.
+      field: fig16_conditions
+      problem: Не вынесены явно указанные условия из Figure 16.
+    expert_analysis: 'Раунд 1: первоначальное извлечение не одобрено. Требуются исправления: (1) строка №4 — разделить динамический
+      диапазон LibreVNA на 3 самостоятельные характеристики (>50 dB по Table 1; 60 dB для S21 по тексту; 55 dB для S12 при
+      f>2940 MHz по тексту) с условиями, источник Sec.4 p.11; это не противоречие. (2) №47 — сохранить авторское значение
+      7.78 m (p.10) и отдельно отметить несоответствие: при угле от вертикали R=h/cos(alpha)≈6.527 m; данные первоисточника
+      не подменять. (3) Исправить координаты: №16 XPD -> Sec.8.2 p.19; №21-22 PEC-измерения -> Sec.8.2 p.18; №28-31 параметры
+      аппроксимации -> основной текст Sec.8.3 p.22, доп. Table 5 p.23 и Figure 17 p.24 где применимо. (4) RMSE=0.56 ns — RMSE
+      аппроксимации, не инструментальная неопределённость; не обозначать как ±0.56 ns. (5) Полностью извлечь Table 5 p.23
+      для всех 11 положений d=0..10 м со всеми 8 столбцами, сохраняя точность/знаки/единицы; tmeas — экспериментальные, остальные
+      — модельные/производные. (6) Разделить фазовый шум LibreVNA (-103 dBc/Hz @10 kHz) и генератора DSB221SDN (-135 dBc/Hz
+      @1 kHz) на отдельные записи. (7) Уточнить классификацию: №3 0 dBm — настройка оборудования; №10 1.5 GHz — пороговая
+      полоса для разрешения 10 см; №12 9.17 cm — величина, вычисленная из экспериментально измеренной FWHM; №32 9.431 m —
+      расчётная нескорректированная наклонная дальность; №1 — описательная характеристика, не численное измерение. (8) Не
+      придумывать географическое местоположение пшеничного поля; если не установлено — отметить явно. (9) Сохранять приблизительный
+      характер (approximately/about/roughly/around) где используют авторы; не добавлять неподтверждённые неопределённости.
+      (10) Ошибка метаданных: агент использовал timestamp 2026-05-15 для событий round 0/1, тогда как реальное UTC-время работы
+      — 2026-12-14; зафиксировать без переписывания истории, для новых событий использовать реальное UTC-время. (11) Добавить
+      явно указанные условия полевого эксперимента из Figure 16: 4–6 GHz, VV; не оцифровывать графики.'
+    expert_approved: false
+  role: expert_review
+  round: 1
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-12-14T09:55:30Z'
+- event_id: 4eddf23d2295e9adb0b52cdbdc330c4b6e5e38775f5df1a95d0ddf52b1552ae9
+  payload:
+    corrected_answer:
+      corrections_applied:
+      - Разделена строка №4 на 3 записи (Table 1 >50 dB; S21 60 dB; S12 55 dB при f>2940 MHz).
+      - 'Сохранено 7.78 m (p.10) и добавлена отдельная запись о несоответствии: R=h/cos(40°)≈6.527 m (экспертное наблюдение,
+        не замена данных источника).'
+      - 'Исправлены координаты: XPD -> Sec.8.2 p.19; PEC count -> Sec.8.2 p.18; fit params -> Sec.8.3 p.22 (основной), Table
+        5 p.23, Figure 17 p.24.'
+      - RMSE=0.56 ns классифицирована как RMSE аппроксимации (fit), не инструментальная неопределённость; не записана как
+        ±.
+      - Table 5 извлечена полностью (11 строк, 8 столбцов).
+      - Фазовый шум разделён на 2 записи (LibreVNA -103 dBc/Hz @10 kHz; DSB221SDN -135 dBc/Hz @1 kHz).
+      - 'Уточнены классификации: №1 описательная; №3 настройка оборудования; №10 пороговая полоса; №12 вычислена из экспериментально
+        измеренной FWHM; №32 расчётная нескорректированная наклонная дальность.'
+      - 'Wheat field: географическая площадка не установлена из источника (явно отмечено).'
+      - Сохранены приблизительные формулировки авторов (approximately/about/around).
+      - 'Добавлены условия Figure 16: 4–6 GHz, VV (из подписи).'
+      - 'Метаданные: предыдущие timestamps 2026-05-15T10:00:00Z/10:10:00Z ошибочны (ошибка агента); реальные UTC timestamps
+        используются начиная с данного события; история не переписана.'
+      metadata_correction_note: 'События event task/agent_answer/expert_review round 0-1 содержали ошибочные timestamps 2026-05-15T10:00:00Z
+        и 2026-05-15T10:10:00Z из-за ошибки агента. Фактическое время выполнения сессии: 2026-12-14 (UTC). История не переписывалась;
+        корректные UTC timestamps применяются с этого события onward.'
+      summary: Исправление по рецензии раунда 1. Разделены характеристики динамического диапазона и фазового шума; исправлены
+        координаты; уточнены классификации; RMSE помечена как RMSE аппроксимации (не инструментальная неопределённость); полностью
+        извлечена Table 5 (11 позиций d=0..10 м); сохранено авторское значение 7.78 m с отдельной пометкой о геометрическом
+        несоответствии (экспертное наблюдение); добавлены условия Figure 16 (4–6 GHz, VV); локация wheat field отмечена как
+        не установленная из источника. Ошибка метаданных предыдущих событий (timestamps 2026-05-15 вместо реального 2026-12-14
+        UTC) зафиксирована в этом событии без переписывания истории.
+      table5_full:
+        column_classification:
+          Geometric slant range Rgeom [m]: model/derived (from geometry + fitted h0)
+          Model time tmodel [ns]: model/derived (fitted model)
+          Peak time tmeas [ns]: experimental (measured peak time)
+          Radar slant range (corr.) Rcorr [m]: derived from measurement (c(t-t0)/2, corrected)
+          Radar slant range (uncorr.) Runcorr [m]: derived from measurement (ct/2, uncorrected)
+          Range error Rcorr-Rgeom [m]: derived (error)
+          Residual tmeas-tmodel [ns]: derived (residual)
+          Shovel Horizontal Distance d [m]: experimental setup (target position)
+        conditions: 'C-band shovel-detection experiment, VV, Weissfluhjoch, Switzerland (Sec.8.3). Shovel head placed at horizontal
+          distances d=0..10 m from nadir (0 m = nadir). Fitted parameters: t0 = 18.559 ns, h0 = 5.261 m (R2 = 0.9983, RMSE
+          = 0.56 ns). Model: t(d)=t0+2/c*sqrt(d^2+h0^2). Rgeom=sqrt(d^2+h0^2). Runcorr=ct/2. Rcorr=c(t-t0)/2. Range error=Rcorr-Rgeom.'
+        rows:
+        - Rcorr_m: '5.15'
+          Rerr_m: '-0.11'
+          Rgeom_m: '5.26'
+          Runcorr_m: '7.93'
+          d_m: '0'
+          residual_ns: '-0.740'
+          tmeas_ns: '52.917'
+          tmodel_ns: '53.657'
+        - Rcorr_m: '5.30'
+          Rerr_m: '-0.06'
+          Rgeom_m: '5.36'
+          Runcorr_m: '8.08'
+          d_m: '1'
+          residual_ns: '-0.368'
+          tmeas_ns: '53.917'
+          tmodel_ns: '54.285'
+        - Rcorr_m: '5.69'
+          Rerr_m: '0.06'
+          Rgeom_m: '5.63'
+          Runcorr_m: '8.47'
+          d_m: '2'
+          residual_ns: '0.393'
+          tmeas_ns: '56.500'
+          tmodel_ns: '56.107'
+        - Rcorr_m: '6.20'
+          Rerr_m: '0.14'
+          Rgeom_m: '6.06'
+          Runcorr_m: '8.98'
+          d_m: '3'
+          residual_ns: '0.955'
+          tmeas_ns: '59.917'
+          tmodel_ns: '58.962'
+        - Rcorr_m: '6.57'
+          Rerr_m: '-0.03'
+          Rgeom_m: '6.61'
+          Runcorr_m: '9.36'
+          d_m: '4'
+          residual_ns: '-0.232'
+          tmeas_ns: '62.417'
+          tmodel_ns: '62.649'
+        - Rcorr_m: '7.32'
+          Rerr_m: '0.07'
+          Rgeom_m: '7.26'
+          Runcorr_m: '10.11'
+          d_m: '5'
+          residual_ns: '0.438'
+          tmeas_ns: '67.417'
+          tmodel_ns: '66.979'
+        - Rcorr_m: '8.05'
+          Rerr_m: '0.07'
+          Rgeom_m: '7.98'
+          Runcorr_m: '10.83'
+          d_m: '6'
+          residual_ns: '0.455'
+          tmeas_ns: '72.250'
+          tmodel_ns: '71.795'
+        - Rcorr_m: '8.75'
+          Rerr_m: '-0.01'
+          Rgeom_m: '8.76'
+          Runcorr_m: '11.53'
+          d_m: '7'
+          residual_ns: '-0.060'
+          tmeas_ns: '76.917'
+          tmodel_ns: '76.977'
+        - Rcorr_m: '9.42'
+          Rerr_m: '-0.15'
+          Rgeom_m: '9.57'
+          Runcorr_m: '12.21'
+          d_m: '8'
+          residual_ns: '-1.019'
+          tmeas_ns: '81.417'
+          tmodel_ns: '82.436'
+        - Rcorr_m: '10.40'
+          Rerr_m: '-0.03'
+          Rgeom_m: '10.42'
+          Runcorr_m: '13.19'
+          d_m: '9'
+          residual_ns: '-0.189'
+          tmeas_ns: '87.917'
+          tmodel_ns: '88.106'
+        - Rcorr_m: '11.36'
+          Rerr_m: '0.06'
+          Rgeom_m: '11.30'
+          Runcorr_m: '14.15'
+          d_m: '10'
+          residual_ns: '0.392'
+          tmeas_ns: '94.333'
+          tmodel_ns: '93.941'
+        source_locator: Section 8.3, Table 5, p.23 (caption/text also p.22-24, Figure 17 p.24)
+  role: correction
+  round: 1
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-12-14T09:56:00Z'
+- event_id: 641d40fcd2dc6dceaad4d9d80dccb598368b1f5d7b3b2b93fbc35f4fc5b6ceb8
+  payload:
+    agent_answer:
+      notes: Графики не оцифровывались. Амплитуды Figure 9/11/12/13/16/18 не извлекались. Все приблизительные формулировки
+        авторов сохранены (approximately/about/around/roughly/~). Неопределённости не добавлялись; RMSE=0.56 ns — только метрика
+        аппроксимации.
+      summary: 'Исправленное извлечение (раунд 2) после экспертной рецензии раунда 1. Учтены все 11 замечаний: разделены dynamic
+        range и phase noise; исправлены координаты; уточнены классификации; RMSE помечена как RMSE аппроксимации (не инструментальная
+        неопределённость); Table 5 извлечена полностью (11 строк); сохранено авторское 7.78 m с отдельной экспертной пометкой
+        о геометрическом несоответствии; добавлены условия Figure 16 (4–6 GHz, VV); локация wheat field отмечена как не установленная
+        из источника; сохранены приблизительные формулировки авторов. Ошибка временных меток 2026-05-15 в событиях до 2026-12-14
+        зафиксирована в correction (история не переписана).'
+      table5_full:
+        column_classification:
+          Rcorr_m: derived from measurement (c(t-t0)/2, corrected)
+          Rerr_m: derived (Rcorr-Rgeom)
+          Rgeom_m: model/derived (geometry + fitted h0)
+          Runcorr_m: derived from measurement (ct/2, uncorrected)
+          d_m: experimental setup (target position)
+          residual_ns: derived (fit residual)
+          tmeas_ns: experimental (measured peak time)
+          tmodel_ns: model/derived (fitted model)
+        conditions: 'C-band shovel-detection experiment, VV, Weissfluhjoch, Switzerland (Sec.8.3). Shovel head placed at horizontal
+          distances d=0..10 m from nadir (0 m = nadir). Fitted parameters: t0 = 18.559 ns, h0 = 5.261 m (R2 = 0.9983, RMSE
+          = 0.56 ns, fit RMSE — not instrument uncertainty). Model: t(d)=t0+2/c*sqrt(d^2+h0^2). Rgeom=sqrt(d^2+h0^2). Runcorr=ct/2.
+          Rcorr=c(t-t0)/2. Range error=Rcorr-Rgeom.'
+        rows:
+        - Rcorr_m: '5.15'
+          Rerr_m: '-0.11'
+          Rgeom_m: '5.26'
+          Runcorr_m: '7.93'
+          d_m: '0'
+          residual_ns: '-0.740'
+          tmeas_ns: '52.917'
+          tmodel_ns: '53.657'
+        - Rcorr_m: '5.30'
+          Rerr_m: '-0.06'
+          Rgeom_m: '5.36'
+          Runcorr_m: '8.08'
+          d_m: '1'
+          residual_ns: '-0.368'
+          tmeas_ns: '53.917'
+          tmodel_ns: '54.285'
+        - Rcorr_m: '5.69'
+          Rerr_m: '0.06'
+          Rgeom_m: '5.63'
+          Runcorr_m: '8.47'
+          d_m: '2'
+          residual_ns: '0.393'
+          tmeas_ns: '56.500'
+          tmodel_ns: '56.107'
+        - Rcorr_m: '6.20'
+          Rerr_m: '0.14'
+          Rgeom_m: '6.06'
+          Runcorr_m: '8.98'
+          d_m: '3'
+          residual_ns: '0.955'
+          tmeas_ns: '59.917'
+          tmodel_ns: '58.962'
+        - Rcorr_m: '6.57'
+          Rerr_m: '-0.03'
+          Rgeom_m: '6.61'
+          Runcorr_m: '9.36'
+          d_m: '4'
+          residual_ns: '-0.232'
+          tmeas_ns: '62.417'
+          tmodel_ns: '62.649'
+        - Rcorr_m: '7.32'
+          Rerr_m: '0.07'
+          Rgeom_m: '7.26'
+          Runcorr_m: '10.11'
+          d_m: '5'
+          residual_ns: '0.438'
+          tmeas_ns: '67.417'
+          tmodel_ns: '66.979'
+        - Rcorr_m: '8.05'
+          Rerr_m: '0.07'
+          Rgeom_m: '7.98'
+          Runcorr_m: '10.83'
+          d_m: '6'
+          residual_ns: '0.455'
+          tmeas_ns: '72.250'
+          tmodel_ns: '71.795'
+        - Rcorr_m: '8.75'
+          Rerr_m: '-0.01'
+          Rgeom_m: '8.76'
+          Runcorr_m: '11.53'
+          d_m: '7'
+          residual_ns: '-0.060'
+          tmeas_ns: '76.917'
+          tmodel_ns: '76.977'
+        - Rcorr_m: '9.42'
+          Rerr_m: '-0.15'
+          Rgeom_m: '9.57'
+          Runcorr_m: '12.21'
+          d_m: '8'
+          residual_ns: '-1.019'
+          tmeas_ns: '81.417'
+          tmodel_ns: '82.436'
+        - Rcorr_m: '10.40'
+          Rerr_m: '-0.03'
+          Rgeom_m: '10.42'
+          Runcorr_m: '13.19'
+          d_m: '9'
+          residual_ns: '-0.189'
+          tmeas_ns: '87.917'
+          tmodel_ns: '88.106'
+        - Rcorr_m: '11.36'
+          Rerr_m: '0.06'
+          Rgeom_m: '11.30'
+          Runcorr_m: '14.15'
+          d_m: '10'
+          residual_ns: '0.392'
+          tmeas_ns: '94.333'
+          tmodel_ns: '93.941'
+        source_locator: Section 8.3, Table 5, p.23 (main text p.22; Figure 17 p.24)
+      values:
+      - conditions: Общая конструкция системы
+        kind: descriptive (not a numeric measurement)
+        locator: Abstract; Sec.1-2, p.1-5
+        name: Тип/конфигурация системы (описательная)
+        unit: '-'
+        value: SFCW (stepped-frequency continuous wave) поляриметрический scatterometer; L-band и C-band; поляризации VV и
+          VH (co/cross); C-band измеряет две плоскости поляризации (VV, VH)
+      - conditions: Выбранный SDR-based VNA; ограничение до 6 GHz (нижний C-band достаточен)
+        kind: specification
+        locator: Sec.4, Table 1, p.11-12
+        name: Макс. частота VNA (LibreVNA)
+        unit: GHz
+        value: 6
+      - conditions: LibreVNA; в полевом эксперименте VNA output power set to the maximum (0 dBm)
+        kind: equipment_setting
+        locator: Sec.4 Table 1, p.11; Sec.8.3, p.21
+        name: Выходная мощность VNA (настройка)
+        unit: dBm
+        value: 0
+      - conditions: LibreVNA, как указано в Table 1 (общее значение)
+        kind: specification
+        locator: Sec.4, Table 1, p.11
+        name: Динамический диапазон LibreVNA (спецификация, Table 1)
+        unit: dB
+        value: '>50'
+      - conditions: S21 measurements; частотный контекст LibreVNA до 6 GHz
+        kind: specification (as stated in text)
+        locator: Sec.4, p.11
+        name: Динамический диапазон LibreVNA для S21 (текст)
+        unit: dB
+        value: 60
+      - conditions: S12 measurements at frequencies above 2940 MHz; поэтому для радаров выбраны S21
+        kind: specification (as stated in text)
+        locator: Sec.4, p.11
+        name: Динамический диапазон LibreVNA для S12 при f > 2940 MHz (текст)
+        unit: dB
+        value: 55
+      - conditions: Макс. по спецификации LibreVNA
+        kind: specification
+        locator: Sec.4, Table 1, p.11
+        name: Число точек на sweep (LibreVNA)
+        unit: points
+        value: 4501
+      - conditions: Во время sweep; standby несколько Вт (без точного числа в тексте)
+        kind: specification
+        locator: Sec.4, Table 1, p.11-12
+        name: Потребляемая мощность LibreVNA во время sweep
+        unit: W
+        value: 6-7
+      - conditions: При offset 10 kHz (Table 1)
+        kind: specification
+        locator: Sec.4, Table 1, p.11
+        name: Фазовый шум LibreVNA
+        unit: dBc/Hz
+        value: -103
+      - conditions: DSB221SDN (0.5 ppm), offset 1 kHz; до деградации последующими компонентами цепи
+        kind: component_specification
+        locator: Sec.4, p.12
+        name: Фазовый шум осциллятора DSB221SDN (компонент LibreVNA)
+        unit: dBc/Hz
+        value: -135
+      - conditions: Значение из Table 1
+        kind: specification/setting
+        locator: Sec.4, Table 1, p.11
+        name: IFBW (LibreVNA)
+        unit: Hz
+        value: 10
+      - conditions: 'Нижний C-band; текст: ''bandwidth of about 2 GHz...'' (приблизительно, формулировка автора)'
+        kind: experimental_setup/design (nominal bandwidth used)
+        locator: Sec.3.3, p.9-10; Sec.8.1, p.16; Sec.8.3, p.20
+        name: Полоса SFCW (C-band, использованная в экспериментах)
+        unit: GHz
+        value: 2
+      - conditions: Расчёт из требования range resolution < 10 cm
+        kind: calculated_threshold
+        locator: Sec.3.3, p.9
+        name: Пороговая полоса для разрешения по дальности < 10 cm
+        unit: GHz
+        value: 1.5
+      - conditions: ΔR=c*τ/2, τ=1/β=0.5 ns; прямоугольное окно; c~3e8 m/s; моностатическая конфигурация
+        kind: theoretical/calculated
+        locator: Sec.3.3, Eq.(2)-(3), Fig.6, p.9-10
+        name: Разрешение по дальности (теоретическое, beta=2 GHz)
+        unit: m
+        value: 0.075
+      - conditions: C-band радар, позиционирован примерно (approximately) 2 m перед PEC пластиной; вычислено из измеренной
+          FWHM импульса 0.612 ns при полосе 2 GHz
+        kind: derived_from_experimental_measurement
+        locator: Sec.8.1, Fig.9, p.16
+        name: Разрешение по дальности, достигнутое (вычислено из экспериментально измеренной FWHM)
+        unit: cm
+        value: 9.17
+      - conditions: C-band радар ~2 m (approximately) перед PEC пластиной; нормированная амплитуда импульсного отклика
+        kind: experimental
+        locator: Sec.8.1, Fig.9, p.16
+        name: Ширина импульса FWHM (измеренная)
+        unit: ns
+        value: 0.612
+      - conditions: Для полосы 2 GHz SFCW, τ=1/β (Eq.(3))
+        kind: theoretical
+        locator: Sec.8.1, p.16; Sec.3.3, Eq.(3), p.9
+        name: Ширина импульса FWHM (теоретически ожидаемая)
+        unit: ns
+        value: 0.5
+      - conditions: Радар перед PEC plate; формулировка автора 'approximately 2 m'
+        kind: experimental_setup (approximate, author-stated)
+        locator: Sec.8.1, p.16
+        name: Расстояние до PEC в проверке разрешения
+        unit: m
+        value: approximately 2
+      - conditions: Радар направлен на PEC; cross-polarized signal suppressed by more than three orders of magnitude relative
+          to co-polarized return
+        kind: experimental
+        locator: Sec.8.2, p.19
+        name: XPD (cross-polar discrimination) при наведении на PEC
+        unit: dB
+        value: '>30'
+      - conditions: C-band радар на расстоянии 1.5 m от PEC
+        kind: experimental_setup
+        locator: Sec.8.2, Fig.11, p.18-19
+        name: Расстояние до PEC в сравнении Green's function / raw / calibrated
+        unit: m
+        value: 1.5
+      - conditions: Некалиброванные измерения s21(t), C-band, 1.5 m от PEC; первый пик — coupling
+        kind: experimental
+        locator: Sec.8.2, Fig.11, p.19
+        name: Время пика coupling (некалиброванный s21(t), пример PEC 1.5 m)
+        unit: ns
+        value: 17.41
+      - conditions: Некалиброванные измерения s21(t), C-band, 1.5 m от PEC; второй пик — PEC
+        kind: experimental
+        locator: Sec.8.2, Fig.11, p.19
+        name: Время пика отражения от PEC (некалиброванный s21(t), пример PEC 1.5 m)
+        unit: ns
+        value: 27.36
+      - conditions: После калибровки coupling удалён; первый пик соответствует PEC; t=0 соответствует эффективному фазовому
+          центру антенны
+        kind: experimental (after calibration)
+        locator: Sec.8.2, Fig.11, p.19
+        name: Время пика отражения от PEC (после калибровки s21,cal(t), пример PEC 1.5 m)
+        unit: ns
+        value: 12.44
+      - conditions: Три неизвестные глобальные антенные функции T0(ω), T(ω), Rs(ω); известные PEC Green's functions
+        kind: method/requirement (derived from linear system)
+        locator: Sec.8.2, p.18
+        name: Минимальное число независимых PEC-измерений для калибровки
+        unit: measurements
+        value: 3
+      - conditions: Типично 4 или 5 PEC расстояний для хорошо обусловленной характеризации по полной полосе радара
+        kind: practice/experimental_setup (author-stated typical)
+        locator: Sec.8.2, p.18
+        name: Типичное число PEC-измерений для калибровки
+        unit: distances
+        value: 4-5
+      - conditions: Радар на вышке, направлен к земле; 'approximately α ≃ 40°'
+        kind: experimental_setup (approximate, author-stated)
+        locator: Sec.8.3, Fig.14, p.20-21
+        name: Угол падения (incidence angle) в полевом эксперименте shovel test
+        unit: deg
+        value: approximately 40
+      - conditions: h0 ≈ 5 m (Fig.14); также mounted approximately 5 m above the ground
+        kind: experimental_setup (nominal/approximate)
+        locator: Sec.8.3, Fig.14, p.21; Sec.2, p.6
+        name: Высота установки радара (номинал/концепт) h0
+        unit: m
+        value: ≈5
+      - conditions: C-band система; stepped-frequency radar sweeps across a bandwidth of about 2 GHz
+        kind: experimental_setup (approximate, author-stated)
+        locator: Sec.8.3, p.20
+        name: Полоса в полевом C-band shovel test
+        unit: GHz
+        value: about 2
+      - conditions: C-band shovel-detection results, VV; указано в подписи Figure 16
+        kind: experimental_setup (figure-stated condition)
+        locator: Sec.8.3, Figure 16, p.22
+        name: Частотный диапазон C-band shovel test (из Figure 16)
+        unit: GHz
+        value: 4-6
+      - conditions: C-band shovel-detection results (4–6 GHz, VV); only VV polarization used in this test
+        kind: experimental_setup (figure-stated condition)
+        locator: Sec.8.3, Figure 16, p.22; text p.21
+        name: Поляризация C-band shovel test (из Figure 16)
+        unit: '-'
+        value: VV
+      - conditions: Металлическая головка стальной лопаты; 0 m = надир прямо под радаром
+        kind: experimental_setup
+        locator: Sec.8.3, Fig.14/15/16, p.20-22
+        name: Диапазон горизонтальных дистанций мишени (лопата) от надира
+        unit: m
+        value: 0 to 10
+      - conditions: Наибольшее отражение при размещении лопаты между ~4 и 5 m от надира, соответствует центру footprint радара;
+          C-band VV, без калибровки
+        kind: experimental_observation
+        locator: Sec.8.3, p.22
+        name: Дистанция максимального отражения от лопаты
+        unit: m
+        value: 4-5
+      - conditions: Нелинейный least-squares fit по пиковым временам отражений лопаты (VV range-amplitude profiles, Figure
+          16); модель t(d)=t0+2/c*sqrt(d^2+h0^2); c = speed of light
+        kind: derived_from_fit (model parameter)
+        locator: Sec.8.3, p.22 (main text); Table 5, p.23; Figure 17, p.24
+        name: Подогнанная системная задержка t0 (fit)
+        unit: ns
+        value: 18.559
+      - conditions: Тот же fit, что и t0
+        kind: derived_from_fit (model parameter)
+        locator: Sec.8.3, p.22 (main text); Table 5, p.23; Figure 17, p.24
+        name: Подогнанная эффективная высота радара h0 (fit)
+        unit: m
+        value: 5.261
+      - conditions: Согласование наблюдений и модели по пикам отражений лопаты
+        kind: derived_from_fit (goodness-of-fit metric)
+        locator: Sec.8.3, p.22 (main text); Figure 17, p.24; Table 5 caption, p.23
+        name: R2 качества fit модели дальности
+        unit: '-'
+        value: 0.9983
+      - conditions: RMSE по временам пиков лопаты; метрика качества аппроксимации, НЕ инструментальная неопределённость измерения
+          и НЕ записывать как ±0.56 ns
+        kind: fit_RMSE (not instrument measurement uncertainty)
+        locator: Sec.8.3, p.22 (main text); Table 5 caption, p.23
+        name: RMSE аппроксимации модели дальности (fit RMSE)
+        unit: ns
+        value: 0.56
+      - conditions: C-band shovel-detection experiment; время максимума soil response tsoil=62.917 ns; Runcorr=ct/2 (некорректированная
+          наклонная дальность)
+        kind: calculated_uncorrected_slant_range (derived from measured time)
+        locator: Sec.8.3, p.22
+        name: Доминирующий soil return (некорректированная наклонная дальность)
+        unit: m
+        value: 9.431
+      - conditions: Доминирующий возврат от почвы (marked in Figure 16)
+        kind: experimental
+        locator: Sec.8.3, p.22
+        name: Время максимума soil response tsoil
+        unit: ns
+        value: 62.917
+      - conditions: Вычислено из tsoil и fitted t0,h0 по Eq.(13)
+        kind: calculated_from_measurement_and_fit
+        locator: Sec.8.3, p.22
+        name: Горизонтальная дистанция до центра footprint по soil return dsoil
+        unit: m
+        value: 4.07
+      - conditions: alpha=arctan(dsoil/h0)=37.69°; близко к номинальному installation angle (~40°)
+        kind: calculated_from_measurement_and_fit
+        locator: Sec.8.3, p.22
+        name: Угол падения, оценённый по soil return
+        unit: deg
+        value: 37.69
+      - conditions: C-band радар на вышке, направлен на пшеничное поле; сравнение с/без калибровки, одно и то же окно 1 ч
+        kind: experimental_setup
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: 'Wheat field test: высота радара'
+        unit: m
+        value: 5
+      - conditions: C-band радар на вышке, tilted at 40°, pointing towards a wheat field
+        kind: experimental_setup
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: 'Wheat field test: угол падения'
+        unit: deg
+        value: 40
+      - conditions: 'Точная площадка пшеничного поля в Sec.8.4/Fig.18 не названа явно в источнике; географическое местоположение
+          не выдумывается. (Для контекста: Fig.2 упоминает C-band radar at Weissfluhjoch, Switzerland и L-band at Louvain-la-Neuve,
+          Belgium, но это не идентификация площадки Sec.8.4.)'
+        kind: metadata_note
+        locator: Sec.8.4, Fig.18, p.24-25 (location not explicitly stated)
+        name: 'Wheat field test: географическая площадка'
+        unit: '-'
+        value: not established from source text
+      - conditions: Без калибровки coupling настолько сильный, что ground reflection едва виден; 'around 19 ns'
+        kind: experimental_observation (approximate, author-stated)
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: Положение coupling (некалибр., wheat field)
+        unit: ns
+        value: around 19
+      - conditions: Без калибровки, едва виден; интервал 'between 40 and 60 ns'
+        kind: experimental_observation (interval, author-stated)
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: Положение ground reflection (некалибр., wheat field)
+        unit: ns
+        value: 40-60
+      - conditions: После калибровки отчётливо виден без dB-преобразования; сдвиг из-за начала отсчёта (VNA feed point ->
+          virtual source point horn antenna); интервал 'between 20 and 40 ns'
+        kind: experimental_observation (interval, author-stated)
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: Положение ground reflection (калибр., wheat field)
+        unit: ns
+        value: 20-40
+      - conditions: Power amplifier в RF front-end
+        kind: specification
+        locator: Sec.5, p.13
+        name: Усиление PA (ZJL-7G+)
+        unit: dB
+        value: 10
+      - conditions: Low-noise amplifier в RF front-end
+        kind: specification
+        locator: Sec.5, p.13
+        name: Усиление LNA (ZX60-83LN-S+)
+        unit: dB
+        value: 20
+      - conditions: 10 dB + 20 dB
+        kind: calculated
+        locator: Sec.5, p.13
+        name: Суммарное усиление PA+LNA (без потерь кабелей)
+        unit: dB
+        value: 30
+      - conditions: 5 кабелей × до 0.9 dB каждый; worst-case
+        kind: specification/calculated (worst-case)
+        locator: Sec.5, p.13
+        name: Потери 5 RF кабелей (FL141-24SM+), worst-case
+        unit: dB
+        value: 4.5
+      - conditions: 30 dB - 4.5 dB worst-case cable losses
+        kind: calculated (worst-case net)
+        locator: Sec.5, p.13
+        name: Чистый gain фронт-энда (net)
+        unit: dB
+        value: 25.5
+      - conditions: Рупорные антенны; выбраны для узкой ДН (<20° требование)
+        kind: specification/design
+        locator: Sec.5, p.12; Sec.2, p.5
+        name: Ширина луча антенны (HPBW)
+        unit: deg
+        value: 17.5
+      - conditions: beta=2 GHz, N=256 точек; Rmax = N/beta * c/2; больше 7.78 m direct range при 5 m и 40°
+        kind: calculated
+        locator: Sec.3.3, Eq.(6)-(7), p.10
+        name: Макс. дальность без алиасинга (пример)
+        unit: m
+        value: 19.2
+      - conditions: 'Как указано в статье: ''direct range when the radar is positioned at 5 m under an incidence angle of
+          40°'' (Sec.3.3 p.10).'
+        kind: author_stated_calculated_example
+        locator: Sec.3.3, p.10
+        name: Прямая (slant) дальность при 5 m и 40° (пример, значение автора)
+        unit: m
+        value: 7.78
+      - conditions: 'Экспертная проверка геометрии: если alpha отсчитывается от вертикали (zenith/incidence), то R=h/cos(alpha)≈6.527
+          m; если бы использовалось h/sin(alpha), получилось бы ~7.78 m. Значение 7.78 m оставлено как в первоисточнике; несоответствие
+          зафиксировано, данные источника не подменены.'
+        kind: expert_note_inconsistency (not source replacement)
+        locator: Sec.3.3, p.10 (source value); expert geometric check
+        name: ПОМЕТКА ЭКСПЕРТА о несоответствии для строки 7.78 m
+        unit: m (calculated check)
+        value: R=h/cos(alpha)=5/cos(40°)≈6.527 m (при отсчёте угла от вертикали); авторское 7.78 m сохранено без замены
+  role: agent_answer
+  round: 2
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-12-14T09:56:30Z'
+- event_id: 9f2fb62855891f666a7f5433d4770afe3a658c3d13d8b56455195d477e4d4a0a
+  payload:
+    approval_note: Не одобрено (раунд 2). Устранить 8 содержательных замечаний; затем представить на финальное одобрение.
+    errors_found:
+    - actual: Sec.4, p.12
+      expected: Sec.4, p.11
+      field: phase_noise_dsb221sdn_locator
+      problem: Неверная страница для DSB221SDN.
+    - actual: Указан только offset 10 kHz.
+      expected: 'Добавить условие: carrier frequency below 1 GHz (согласно тексту p.11).'
+      field: phase_noise_librevna_condition
+      problem: Не указано условие несущей ниже 1 GHz для -103 dBc/Hz.
+    - actual: Sec.8.3 p.22; Figure 17 p.24; Table 5 caption p.23.
+      expected: Основной текст Sec.8.3 p.22 и Figure 17 p.24.
+      field: r2_locator
+      problem: В ссылках указан Table 5 caption, где R2 отсутствует.
+    - actual: Sec.8.3 p.22; Table 5 caption p.23.
+      expected: Основной текст Sec.8.3 p.22.
+      field: rmse_locator
+      problem: В ссылках указан Table 5 caption, где RMSE отсутствует.
+    - actual: Формулировка 'для разрешения < 10 cm' без уточнения порога.
+      expected: Явная формулировка порога/строгого неравенства.
+      field: threshold_bandwidth_wording
+      problem: 'Не уточнена граница: 1.5 GHz соответствует порогу 10 cm; для строго <10 cm нужно >1.5 GHz.'
+    - actual: Значения даны без about/roughly/approximately.
+      expected: PA about 10 dB; total roughly 30 dB; net approximately 25.5 dB.
+      field: gain_approximate_wording
+      problem: Потерян приблизительный характер усилений.
+    - actual: Ссылки только на Sec.3.3.
+      expected: Eq.(2) p.8; Eq.(3) p.9.
+      field: formula_page_refs
+      problem: Нет явных страниц для формул (2) и (3).
+    - actual: Указаны только C-band, VV, Weissfluhjoch, d=0..10 m.
+      expected: Добавить частотный диапазон 4–6 GHz и поляризацию VV (Figure 16).
+      field: table5_conditions_freq_pol
+      problem: В условиях Table 5 не указаны 4–6 GHz и VV из Figure 16.
+    - actual: Требование к последующим событиям (выполнено для событий с 2026-12-14T09:55:30Z onward).
+      expected: Реальные UTC timestamps.
+      field: timestamps_new_events
+      problem: Новые события должны использовать реальные системные UTC-метки.
+    expert_analysis: 'Раунд 2: повторная сверка agent_answer_2.json и session.jsonl с оригинальным PDF. Все 88 числовых ячеек
+      Table 5 полностью совпадают с первоисточником (знаки и точность сохранены). Основные замечания раунда 1 устранены. История
+      сессии сохранена. Перед окончательным одобрением устранить оставшиеся замечания: (1) DSB221SDN phase noise указан на
+      p.11, а не p.12; (2) для LibreVNA phase noise -103 dBc/Hz добавить условие частоты несущей ниже 1 GHz (p.11); (3) для
+      R2=0.9983 оставить ссылки на основной текст p.22 и Figure 17 p.24 (в подписи Table 5 значения нет); (4) для RMSE=0.56
+      ns указать основной текст p.22 (в подписи Table 5 значения нет); (5) явно указать, что полоса 1.5 GHz соответствует
+      пороговому разрешению 10 cm, а для разрешения строго меньше 10 cm необходима полоса больше 1.5 GHz; (6) сохранить приблизительный
+      характер усилений PA (about 10 dB), суммарного (roughly 30 dB) и чистого (approximately 25.5 dB); (7) для формулы (2)
+      указать p.8, для формулы (3) p.9; (8) добавить к условиям Table 5 частотный диапазон 4–6 GHz и поляризацию VV из Figure
+      16; (9) использовать реальные системные UTC-метки при создании новых событий.'
+    expert_approved: false
+  role: expert_review
+  round: 2
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-12-14T10:06:20Z'
+- event_id: 11bfd8415a54cfd31c6560dacefff23f061a2d5359d52e0877c769bc1a6fb819
+  payload:
+    corrected_answer:
+      corrections_applied:
+      - DSB221SDN phase noise locator исправлен на Sec.4, p.11.
+      - 'LibreVNA phase noise -103 dBc/Hz: добавлено условие ''carrier frequency below 1 GHz'' (p.11) и offset 10 kHz.'
+      - 'R2=0.9983: ссылки оставлены только на основной текст Sec.8.3 p.22 и Figure 17 p.24 (Table 5 caption удалена).'
+      - 'RMSE=0.56 ns: ссылка оставлена на основной текст Sec.8.3 p.22 (Table 5 caption удалена).'
+      - 'Пороговая полоса уточнена: 1.5 GHz соответствует пороговому разрешению 10 cm; для строго <10 cm требуется полоса
+        >1.5 GHz.'
+      - 'Сохранён приблизительный характер: PA about 10 dB, total gain roughly 30 dB, net gain approximately 25.5 dB.'
+      - 'Добавлены страницы формул: Eq.(2) p.8; Eq.(3) p.9.'
+      - В условия Table 5 добавлены частотный диапазон 4–6 GHz и поляризация VV из Figure 16.
+      metadata_correction_note: 'Ранее зафиксировано: события до 2026-12-14 содержали ошибочные timestamps 2026-05-15; история
+        не переписана. Новые события используют реальные системные UTC timestamps.'
+      summary: Исправление по рецензии раунда 2 (8 содержательных замечаний). Все 88 числовых ячеек Table 5 подтверждены экспертом
+        как совпадающие с PDF; значения не изменялись.
+  role: correction
+  round: 2
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-12-14T10:06:40Z'
+- event_id: 19dc2fa5059a41db5bf834f76ffb86e5a6ae47cc1e3849ca448ad9704842c5c5
+  payload:
+    agent_answer:
+      notes: Графики не оцифровывались. Амплитуды Figure 9/11/12/13/16/18 не извлекались. Все приблизительные формулировки
+        авторов сохранены (approximately/about/around/roughly/~). Неопределённости не добавлялись; RMSE=0.56 ns — только метрика
+        аппроксимации. Локация wheat field (Sec.8.4) не установлена из текста источника. История сессии сохранена; исходный
+        JSONL не переписывался; новые события имеют реальные системные UTC timestamps.
+      summary: 'Исправленное извлечение (раунд 3) после экспертной рецензии раунда 2. Устранены все 8 содержательных замечаний:
+        DSB221SDN locator -> p.11; LibreVNA phase noise уточнён условием carrier below 1 GHz; R2 ссылки только p.22 и Figure
+        17 p.24; RMSE ссылка только p.22; уточнён порог 1.5 GHz (=10 cm) и строгое условие (>1.5 GHz для <10 cm); сохранены
+        about/roughly/approximately для PA/total/net gain; добавлены страницы формул Eq.(2) p.8 и Eq.(3) p.9; в Table 5 условия
+        добавлены 4–6 GHz и VV из Figure 16. Все 88 числовых ячеек Table 5 подтверждены экспертом как совпадающие с PDF; значения
+        не менялись.'
+      table5_full:
+        column_classification:
+          Rcorr_m: derived from measurement (c(t-t0)/2, corrected)
+          Rerr_m: derived (Rcorr-Rgeom)
+          Rgeom_m: model/derived (geometry + fitted h0)
+          Runcorr_m: derived from measurement (ct/2, uncorrected)
+          d_m: experimental setup (target position)
+          residual_ns: derived (fit residual)
+          tmeas_ns: experimental (measured peak time)
+          tmodel_ns: model/derived (fitted model)
+        conditions: 'C-band shovel-detection experiment, VV, 4–6 GHz (Figure 16), Weissfluhjoch, Switzerland (Sec.8.3). Shovel
+          head placed at horizontal distances d=0..10 m from nadir (0 m = nadir). Fitted parameters: t0 = 18.559 ns, h0 =
+          5.261 m (R2 = 0.9983, main text p.22 / Figure 17 p.24; RMSE of fit = 0.56 ns, main text p.22; RMSE is fit metric,
+          not instrument uncertainty). Model: t(d)=t0+2/c*sqrt(d^2+h0^2). Rgeom=sqrt(d^2+h0^2). Runcorr=ct/2. Rcorr=c(t-t0)/2.
+          Range error=Rcorr-Rgeom.'
+        rows:
+        - Rcorr_m: '5.15'
+          Rerr_m: '-0.11'
+          Rgeom_m: '5.26'
+          Runcorr_m: '7.93'
+          d_m: '0'
+          residual_ns: '-0.740'
+          tmeas_ns: '52.917'
+          tmodel_ns: '53.657'
+        - Rcorr_m: '5.30'
+          Rerr_m: '-0.06'
+          Rgeom_m: '5.36'
+          Runcorr_m: '8.08'
+          d_m: '1'
+          residual_ns: '-0.368'
+          tmeas_ns: '53.917'
+          tmodel_ns: '54.285'
+        - Rcorr_m: '5.69'
+          Rerr_m: '0.06'
+          Rgeom_m: '5.63'
+          Runcorr_m: '8.47'
+          d_m: '2'
+          residual_ns: '0.393'
+          tmeas_ns: '56.500'
+          tmodel_ns: '56.107'
+        - Rcorr_m: '6.20'
+          Rerr_m: '0.14'
+          Rgeom_m: '6.06'
+          Runcorr_m: '8.98'
+          d_m: '3'
+          residual_ns: '0.955'
+          tmeas_ns: '59.917'
+          tmodel_ns: '58.962'
+        - Rcorr_m: '6.57'
+          Rerr_m: '-0.03'
+          Rgeom_m: '6.61'
+          Runcorr_m: '9.36'
+          d_m: '4'
+          residual_ns: '-0.232'
+          tmeas_ns: '62.417'
+          tmodel_ns: '62.649'
+        - Rcorr_m: '7.32'
+          Rerr_m: '0.07'
+          Rgeom_m: '7.26'
+          Runcorr_m: '10.11'
+          d_m: '5'
+          residual_ns: '0.438'
+          tmeas_ns: '67.417'
+          tmodel_ns: '66.979'
+        - Rcorr_m: '8.05'
+          Rerr_m: '0.07'
+          Rgeom_m: '7.98'
+          Runcorr_m: '10.83'
+          d_m: '6'
+          residual_ns: '0.455'
+          tmeas_ns: '72.250'
+          tmodel_ns: '71.795'
+        - Rcorr_m: '8.75'
+          Rerr_m: '-0.01'
+          Rgeom_m: '8.76'
+          Runcorr_m: '11.53'
+          d_m: '7'
+          residual_ns: '-0.060'
+          tmeas_ns: '76.917'
+          tmodel_ns: '76.977'
+        - Rcorr_m: '9.42'
+          Rerr_m: '-0.15'
+          Rgeom_m: '9.57'
+          Runcorr_m: '12.21'
+          d_m: '8'
+          residual_ns: '-1.019'
+          tmeas_ns: '81.417'
+          tmodel_ns: '82.436'
+        - Rcorr_m: '10.40'
+          Rerr_m: '-0.03'
+          Rgeom_m: '10.42'
+          Runcorr_m: '13.19'
+          d_m: '9'
+          residual_ns: '-0.189'
+          tmeas_ns: '87.917'
+          tmodel_ns: '88.106'
+        - Rcorr_m: '11.36'
+          Rerr_m: '0.06'
+          Rgeom_m: '11.30'
+          Runcorr_m: '14.15'
+          d_m: '10'
+          residual_ns: '0.392'
+          tmeas_ns: '94.333'
+          tmodel_ns: '93.941'
+        source_locator: Section 8.3, Table 5, p.23 (main text p.22; Figure 17 p.24; Figure 16 p.22 for conditions)
+      values:
+      - conditions: Общая конструкция системы
+        kind: descriptive (not a numeric measurement)
+        locator: Abstract; Sec.1-2, p.1-5
+        name: Тип/конфигурация системы (описательная)
+        unit: '-'
+        value: SFCW (stepped-frequency continuous wave) поляриметрический scatterometer; L-band и C-band; поляризации VV и
+          VH (co/cross); C-band измеряет две плоскости поляризации (VV, VH)
+      - conditions: Выбранный SDR-based VNA; ограничение до 6 GHz (нижний C-band достаточен)
+        kind: specification
+        locator: Sec.4, Table 1, p.11-12
+        name: Макс. частота VNA (LibreVNA)
+        unit: GHz
+        value: 6
+      - conditions: LibreVNA; в полевом эксперименте VNA output power set to the maximum (0 dBm)
+        kind: equipment_setting
+        locator: Sec.4, Table 1, p.11; Sec.8.3, p.21
+        name: Выходная мощность VNA (настройка)
+        unit: dBm
+        value: 0
+      - conditions: LibreVNA, как указано в Table 1 (общее значение)
+        kind: specification
+        locator: Sec.4, Table 1, p.11
+        name: Динамический диапазон LibreVNA (спецификация, Table 1)
+        unit: dB
+        value: '>50'
+      - conditions: S21 measurements; частотный контекст LibreVNA до 6 GHz
+        kind: specification (as stated in text)
+        locator: Sec.4, p.11
+        name: Динамический диапазон LibreVNA для S21 (текст)
+        unit: dB
+        value: 60
+      - conditions: S12 measurements at frequencies above 2940 MHz; поэтому для радаров выбраны S21
+        kind: specification (as stated in text)
+        locator: Sec.4, p.11
+        name: Динамический диапазон LibreVNA для S12 при f > 2940 MHz (текст)
+        unit: dB
+        value: 55
+      - conditions: Макс. по спецификации LibreVNA
+        kind: specification
+        locator: Sec.4, Table 1, p.11
+        name: Число точек на sweep (LibreVNA)
+        unit: points
+        value: 4501
+      - conditions: Во время sweep; standby несколько Вт (без точного числа в тексте)
+        kind: specification
+        locator: Sec.4, Table 1, p.11-12
+        name: Потребляемая мощность LibreVNA во время sweep
+        unit: W
+        value: 6-7
+      - conditions: Offset 10 kHz from carrier; for LibreVNA and PicoVNA operating below 1 GHz (as stated in text/Table 1
+          context)
+        kind: specification
+        locator: Sec.4, Table 1, p.11
+        name: Фазовый шум LibreVNA
+        unit: dBc/Hz
+        value: -103
+      - conditions: DSB221SDN (0.5 ppm), offset 1 kHz; до деградации последующими компонентами цепи
+        kind: component_specification
+        locator: Sec.4, p.11
+        name: Фазовый шум осциллятора DSB221SDN (компонент LibreVNA)
+        unit: dBc/Hz
+        value: -135
+      - conditions: Значение из Table 1
+        kind: specification/setting
+        locator: Sec.4, Table 1, p.11
+        name: IFBW (LibreVNA)
+        unit: Hz
+        value: 10
+      - conditions: 'Нижний C-band; текст: ''bandwidth of about 2 GHz...'' (приблизительно, формулировка автора)'
+        kind: experimental_setup/design (nominal bandwidth used)
+        locator: Sec.3.3, p.9-10; Sec.8.1, p.16; Sec.8.3, p.20
+        name: Полоса SFCW (C-band, использованная в экспериментах)
+        unit: GHz
+        value: about 2
+      - conditions: Минимальная полоса 1.5 GHz соответствует пороговому разрешению 10 cm (equality/threshold). Для разрешения
+          строго меньше 10 cm необходима полоса больше 1.5 GHz.
+        kind: calculated_threshold
+        locator: Sec.3.3, p.9
+        name: Пороговая полоса для разрешения по дальности 10 cm
+        unit: GHz
+        value: 1.5
+      - conditions: ΔR=c*τ/2 (Eq.(2), p.8), τ=1/β (Eq.(3), p.9); β=2 GHz => τ=0.5 ns; прямоугольное окно; c~3e8 m/s; моностатическая
+          конфигурация
+        kind: theoretical/calculated
+        locator: Sec.3.3, Eq.(2), p.8; Eq.(3), p.9; Fig.6, p.9-10
+        name: Разрешение по дальности (теоретическое, beta=2 GHz)
+        unit: m
+        value: 0.075
+      - conditions: C-band радар, позиционирован примерно (approximately) 2 m перед PEC пластиной; вычислено из измеренной
+          FWHM импульса 0.612 ns при полосе 2 GHz
+        kind: derived_from_experimental_measurement
+        locator: Sec.8.1, Fig.9, p.16
+        name: Разрешение по дальности, достигнутое (вычислено из экспериментально измеренной FWHM)
+        unit: cm
+        value: 9.17
+      - conditions: C-band радар ~2 m (approximately) перед PEC пластиной; нормированная амплитуда импульсного отклика
+        kind: experimental
+        locator: Sec.8.1, Fig.9, p.16
+        name: Ширина импульса FWHM (измеренная)
+        unit: ns
+        value: 0.612
+      - conditions: Для полосы 2 GHz SFCW, τ=1/β (Eq.(3))
+        kind: theoretical
+        locator: Sec.8.1, p.16; Sec.3.3, Eq.(3), p.9
+        name: Ширина импульса FWHM (теоретически ожидаемая)
+        unit: ns
+        value: 0.5
+      - conditions: Радар перед PEC plate; формулировка автора 'approximately 2 m'
+        kind: experimental_setup (approximate, author-stated)
+        locator: Sec.8.1, p.16
+        name: Расстояние до PEC в проверке разрешения
+        unit: m
+        value: approximately 2
+      - conditions: Радар направлен на PEC; cross-polarized signal suppressed by more than three orders of magnitude relative
+          to co-polarized return
+        kind: experimental
+        locator: Sec.8.2, p.19
+        name: XPD (cross-polar discrimination) при наведении на PEC
+        unit: dB
+        value: '>30'
+      - conditions: C-band радар на расстоянии 1.5 m от PEC
+        kind: experimental_setup
+        locator: Sec.8.2, Fig.11, p.18-19
+        name: Расстояние до PEC в сравнении Green's function / raw / calibrated
+        unit: m
+        value: 1.5
+      - conditions: Некалиброванные измерения s21(t), C-band, 1.5 m от PEC; первый пик — coupling
+        kind: experimental
+        locator: Sec.8.2, Fig.11, p.19
+        name: Время пика coupling (некалиброванный s21(t), пример PEC 1.5 m)
+        unit: ns
+        value: 17.41
+      - conditions: Некалиброванные измерения s21(t), C-band, 1.5 m от PEC; второй пик — PEC
+        kind: experimental
+        locator: Sec.8.2, Fig.11, p.19
+        name: Время пика отражения от PEC (некалиброванный s21(t), пример PEC 1.5 m)
+        unit: ns
+        value: 27.36
+      - conditions: После калибровки coupling удалён; первый пик соответствует PEC; t=0 соответствует эффективному фазовому
+          центру антенны
+        kind: experimental (after calibration)
+        locator: Sec.8.2, Fig.11, p.19
+        name: Время пика отражения от PEC (после калибровки s21,cal(t), пример PEC 1.5 m)
+        unit: ns
+        value: 12.44
+      - conditions: Три неизвестные глобальные антенные функции T0(ω), T(ω), Rs(ω); известные PEC Green's functions
+        kind: method/requirement (derived from linear system)
+        locator: Sec.8.2, p.18
+        name: Минимальное число независимых PEC-измерений для калибровки
+        unit: measurements
+        value: 3
+      - conditions: Типично 4 или 5 PEC расстояний для хорошо обусловленной характеризации по полной полосе радара
+        kind: practice/experimental_setup (author-stated typical)
+        locator: Sec.8.2, p.18
+        name: Типичное число PEC-измерений для калибровки
+        unit: distances
+        value: 4-5
+      - conditions: Радар на вышке, направлен к земле; 'approximately α ≃ 40°'
+        kind: experimental_setup (approximate, author-stated)
+        locator: Sec.8.3, Fig.14, p.20-21
+        name: Угол падения (incidence angle) в полевом эксперименте shovel test
+        unit: deg
+        value: approximately 40
+      - conditions: h0 ≈ 5 m (Fig.14); mounted approximately 5 m above the ground
+        kind: experimental_setup (nominal/approximate)
+        locator: Sec.8.3, Fig.14, p.21; Sec.2, p.6
+        name: Высота установки радара (номинал/концепт) h0
+        unit: m
+        value: ≈5
+      - conditions: C-band система; stepped-frequency radar sweeps across a bandwidth of about 2 GHz
+        kind: experimental_setup (approximate, author-stated)
+        locator: Sec.8.3, p.20
+        name: Полоса в полевом C-band shovel test
+        unit: GHz
+        value: about 2
+      - conditions: C-band shovel-detection results, VV; указано в подписи Figure 16
+        kind: experimental_setup (figure-stated condition)
+        locator: Sec.8.3, Figure 16, p.22
+        name: Частотный диапазон C-band shovel test (из Figure 16)
+        unit: GHz
+        value: 4-6
+      - conditions: C-band shovel-detection results (4–6 GHz, VV); only VV polarization used in this test
+        kind: experimental_setup (figure-stated condition)
+        locator: Sec.8.3, Figure 16, p.22; text p.21
+        name: Поляризация C-band shovel test (из Figure 16)
+        unit: '-'
+        value: VV
+      - conditions: Металлическая головка стальной лопаты; 0 m = надир прямо под радаром
+        kind: experimental_setup
+        locator: Sec.8.3, Fig.14/15/16, p.20-22
+        name: Диапазон горизонтальных дистанций мишени (лопата) от надира
+        unit: m
+        value: 0 to 10
+      - conditions: Наибольшее отражение при размещении лопаты между ~4 и 5 m от надира, соответствует центру footprint радара;
+          C-band VV, без калибровки
+        kind: experimental_observation
+        locator: Sec.8.3, p.22
+        name: Дистанция максимального отражения от лопаты
+        unit: m
+        value: 4-5
+      - conditions: Нелинейный least-squares fit по пиковым временам отражений лопаты (VV range-amplitude profiles, Figure
+          16); модель t(d)=t0+2/c*sqrt(d^2+h0^2); c = speed of light
+        kind: derived_from_fit (model parameter)
+        locator: Sec.8.3, p.22 (main text); Table 5, p.23; Figure 17, p.24
+        name: Подогнанная системная задержка t0 (fit)
+        unit: ns
+        value: 18.559
+      - conditions: Тот же fit, что и t0
+        kind: derived_from_fit (model parameter)
+        locator: Sec.8.3, p.22 (main text); Table 5, p.23; Figure 17, p.24
+        name: Подогнанная эффективная высота радара h0 (fit)
+        unit: m
+        value: 5.261
+      - conditions: Согласование наблюдений и модели по пикам отражений лопаты
+        kind: derived_from_fit (goodness-of-fit metric)
+        locator: Sec.8.3, p.22 (main text); Figure 17, p.24
+        name: R2 качества fit модели дальности
+        unit: '-'
+        value: 0.9983
+      - conditions: RMSE по временам пиков лопаты; метрика качества аппроксимации, НЕ инструментальная неопределённость измерения
+          и НЕ записывать как ±0.56 ns
+        kind: fit_RMSE (not instrument measurement uncertainty)
+        locator: Sec.8.3, p.22 (main text)
+        name: RMSE аппроксимации модели дальности (fit RMSE)
+        unit: ns
+        value: 0.56
+      - conditions: C-band shovel-detection experiment; время максимума soil response tsoil=62.917 ns; Runcorr=ct/2 (некорректированная
+          наклонная дальность)
+        kind: calculated_uncorrected_slant_range (derived from measured time)
+        locator: Sec.8.3, p.22
+        name: Доминирующий soil return (некорректированная наклонная дальность)
+        unit: m
+        value: 9.431
+      - conditions: Доминирующий возврат от почвы (marked in Figure 16)
+        kind: experimental
+        locator: Sec.8.3, p.22
+        name: Время максимума soil response tsoil
+        unit: ns
+        value: 62.917
+      - conditions: Вычислено из tsoil и fitted t0,h0 по Eq.(13)
+        kind: calculated_from_measurement_and_fit
+        locator: Sec.8.3, p.22
+        name: Горизонтальная дистанция до центра footprint по soil return dsoil
+        unit: m
+        value: 4.07
+      - conditions: alpha=arctan(dsoil/h0)=37.69°; близко к номинальному installation angle (~40°)
+        kind: calculated_from_measurement_and_fit
+        locator: Sec.8.3, p.22
+        name: Угол падения, оценённый по soil return
+        unit: deg
+        value: 37.69
+      - conditions: C-band радар на вышке, направлен на пшеничное поле; сравнение с/без калибровки, одно и то же окно 1 ч
+        kind: experimental_setup
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: 'Wheat field test: высота радара'
+        unit: m
+        value: 5
+      - conditions: C-band радар на вышке, tilted at 40°, pointing towards a wheat field
+        kind: experimental_setup
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: 'Wheat field test: угол падения'
+        unit: deg
+        value: 40
+      - conditions: Точная площадка пшеничного поля в Sec.8.4/Fig.18 явно не названа в источнике; местоположение не выдумывается.
+          (Fig.2 упоминает C-band в Weissfluhjoch и L-band в Louvain-la-Neuve, но это не идентификация площадки Sec.8.4.)
+        kind: metadata_note
+        locator: Sec.8.4, Fig.18, p.24-25 (location not explicitly stated)
+        name: 'Wheat field test: географическая площадка'
+        unit: '-'
+        value: not established from source text
+      - conditions: Без калибровки coupling настолько сильный, что ground reflection едва виден; 'around 19 ns'
+        kind: experimental_observation (approximate, author-stated)
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: Положение coupling (некалибр., wheat field)
+        unit: ns
+        value: around 19
+      - conditions: Без калибровки, едва виден; интервал 'between 40 and 60 ns'
+        kind: experimental_observation (interval, author-stated)
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: Положение ground reflection (некалибр., wheat field)
+        unit: ns
+        value: 40-60
+      - conditions: После калибровки отчётливо виден без dB-преобразования; сдвиг из-за начала отсчёта (VNA feed point ->
+          virtual source point horn antenna); интервал 'between 20 and 40 ns'
+        kind: experimental_observation (interval, author-stated)
+        locator: Sec.8.4, Fig.18, p.24-25
+        name: Положение ground reflection (калибр., wheat field)
+        unit: ns
+        value: 20-40
+      - conditions: Power amplifier в RF front-end; 'provides about 10 dB of gain'
+        kind: specification (approximate, author-stated)
+        locator: Sec.5, p.13
+        name: Усиление PA (ZJL-7G+)
+        unit: dB
+        value: about 10
+      - conditions: Low-noise amplifier в RF front-end; 'adds 20 dB'
+        kind: specification
+        locator: Sec.5, p.13
+        name: Усиление LNA (ZX60-83LN-S+)
+        unit: dB
+        value: 20
+      - conditions: 10 dB + 20 dB; 'resulting in roughly 30 dB of total gain, excluding cable losses'
+        kind: calculated (approximate, author-stated)
+        locator: Sec.5, p.13
+        name: Суммарное усиление PA+LNA (без потерь кабелей)
+        unit: dB
+        value: roughly 30
+      - conditions: 5 кабелей × до 0.9 dB каждый; worst-case
+        kind: specification/calculated (worst-case)
+        locator: Sec.5, p.13
+        name: Потери 5 RF кабелей (FL141-24SM+), worst-case
+        unit: dB
+        value: 4.5
+      - conditions: 30 dB - 4.5 dB worst-case cable losses; 'yielding a net gain of approximately 25.5 dB'
+        kind: calculated (approximate, author-stated; worst-case net)
+        locator: Sec.5, p.13
+        name: Чистый gain фронт-энда (net)
+        unit: dB
+        value: approximately 25.5
+      - conditions: Рупорные антенны; выбраны для узкой ДН (<20° требование)
+        kind: specification/design
+        locator: Sec.5, p.12; Sec.2, p.5
+        name: Ширина луча антенны (HPBW)
+        unit: deg
+        value: 17.5
+      - conditions: beta=2 GHz, N=256 точек; Rmax = N/beta * c/2; больше 7.78 m direct range при 5 m и 40°
+        kind: calculated
+        locator: Sec.3.3, Eq.(6)-(7), p.10
+        name: Макс. дальность без алиасинга (пример)
+        unit: m
+        value: 19.2
+      - conditions: 'Как указано в статье: ''direct range when the radar is positioned at 5 m under an incidence angle of
+          40°'''
+        kind: author_stated_calculated_example
+        locator: Sec.3.3, p.10
+        name: Прямая (slant) дальность при 5 m и 40° (значение автора, сохранено)
+        unit: m
+        value: 7.78
+      - conditions: 'Экспертная проверка геометрии: если alpha отсчитывается от вертикали (zenith/incidence), то R=h/cos(alpha)≈6.527
+          m; если бы использовалось h/sin(alpha), получилось бы ~7.78 m. Значение 7.78 m оставлено как в первоисточнике; несоответствие
+          зафиксировано, данные источника не подменены.'
+        kind: expert_note_inconsistency (not source replacement)
+        locator: Sec.3.3, p.10 (source value); expert geometric check
+        name: ПОМЕТКА ЭКСПЕРТА о несоответствии для №54 (не замена данных источника)
+        unit: m (calculated check)
+        value: R=h/cos(alpha)=5/cos(40°)≈6.527 m (при отсчёте угла от вертикали); авторское 7.78 m сохранено без замены
+  role: agent_answer
+  round: 3
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-12-14T10:06:50Z'
+- event_id: 0e1b2c78552d615544e4cb31b3589724a373564c195e05265380eb2fc5b4a013
+  payload:
+    approval_note: Одобрено. Проверены значения, единицы, условия и координаты. Все 88 числовых ячеек Table 5 совпадают с
+      оригинальным PDF.
+    errors_found: []
+    expert_analysis: 'Раунд 3 (финальная проверка): проведена повторная сверка agent_answer_3.json и session.jsonl с оригинальным
+      PDF. Все 88 числовых ячеек Table 5 совпадают с оригинальным PDF (знаки и точность сохранены). Все содержательные замечания
+      раундов 1-2 устранены (динамический диапазон разделён; координаты исправлены; RMSE классифицирована как fit RMSE; Table
+      5 извлечена полностью; фазовый шум разделён и уточнён; классификации уточнены; локация wheat field отмечена как не установленная;
+      приблизительные формулировки сохранены; условия Figure 16 добавлены; страницы формул и порог 1.5 GHz уточнены). История
+      сессии сохранена, предыдущие раунды не переписаны.'
+    expert_approved: true
+  role: expert_review
+  round: 3
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-12-14T10:55:08Z'
+- event_id: 58df28d1b4be88f86a671d3cf9b6e48d4d777b8fe01aad7969c5ebd00a75e2a0
+  payload:
+    approval_note: Финальное одобрение эксперта после 3 раундов калибровки. Извлечённые значения, единицы, условия и координаты
+      проверены по оригинальному PDF. Table 5 (88 числовых ячеек) полностью совпадает с первоисточником. История сессии сохранена
+      в append-only JSONL; исходный PDF/полный текст/локальные пути не включены в публикуемые артефакты.
+    expert_approved: true
+  role: final
+  round: 3
+  session_id: radar-sfcw-experiment-01
+  source:
+    authors:
+    - Jarne Van Mulders
+    - Jaron Vandenbroucke
+    - Merlin Mareschal
+    - Bert Cox
+    - Emma Tronquo
+    - Hans-Peter Marshall
+    - Sébastien Lambot
+    - Hans Lievens
+    - Lieven De Strycker
+    doi: 10.3390/ndt4010006
+    language: en
+    provenance:
+      agent_role_id: local-phys-expert
+      method: local_pdf_extraction_pypdf
+    rights:
+      basis: Open access article, CC BY license (MDPI). Local PDF used for analysis; raw file/full text not to be published.
+      redistributable: true
+      reusable: true
+    source_type: article
+    title: Design and Implementation of an SFCW Radar Platform for Environmental Monitoring
+    year: 2026
+  timestamp: '2026-12-14T10:55:20Z'
